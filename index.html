@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>小琳 Demo</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main id="game" class="game" aria-live="polite">
+      <section id="titleScreen" class="title-screen">
+        <div class="title-copy">
+          <p class="kicker">Xiaolin Web Demo</p>
+          <h1>小琳</h1>
+          <p class="title-line">今天也要偏心我吗，宝宝酱。</p>
+        </div>
+        <div class="title-actions">
+          <button id="startBtn" class="primary-btn" type="button">开始游戏</button>
+          <button id="continueBtn" class="ghost-btn" type="button">继续</button>
+          <button id="clearBtn" class="text-btn" type="button">清除存档</button>
+        </div>
+      </section>
+
+      <section id="playScreen" class="play-screen is-hidden">
+        <div class="topbar tf-window">
+          <div class="day-block">
+            <span id="dayMeter">第1年 · 秋 · 第1日 · 星期一</span>
+            <strong id="timeMeter">晴</strong>
+          </div>
+          <div class="status-grid">
+            <span id="sceneMeter" class="is-hidden"></span>
+            <span id="moodMeter" class="is-hidden"></span>
+            <span id="tacitMeter">信赖 0</span>
+            <span id="xiaoLinStressMeter">健康 60</span>
+            <span id="playerStressMeter">安全感 5</span>
+            <span id="savingsMeter" class="is-hidden">存款 ¥0</span>
+            <span id="comfortMeter">压力 95</span>
+            <span id="catBondMeter" class="is-hidden">社会 10</span>
+            <span id="actionMeter">剩余行动 3/3</span>
+          </div>
+        </div>
+
+        <div class="stage">
+          <div id="foodProp" class="food-prop is-hidden" aria-hidden="true">
+            <img src="assets/tbl_tea.png" alt="">
+          </div>
+          <img id="xiaolin-portrait" class="portrait" src="" alt="小琳立绘">
+          <div id="xiaolin" class="xiaolin xiaolin-pout" aria-label="小琳">
+            <img id="xiaolinSprite" class="xiaolin-sprite is-hidden" src="" alt="小琳">
+            <div id="xiaolinSheetSprite" class="xiaolin-sheet-sprite is-hidden" aria-hidden="true"></div>
+            <div class="hair"></div>
+            <div class="face">
+              <span class="eye left-eye"></span>
+              <span class="eye right-eye"></span>
+              <span class="mouth"></span>
+              <span class="blush left-blush"></span>
+              <span class="blush right-blush"></span>
+            </div>
+            <div class="body"></div>
+          </div>
+        </div>
+
+        <div class="textbox">
+          <div id="speaker" class="speaker">小琳</div>
+          <p id="dialogue" class="dialogue"></p>
+          <button id="nextBtn" class="next-btn" type="button">继续</button>
+        </div>
+
+        <div id="commandShell" class="command-shell tf-window">
+          <div id="tabBar" class="tabbar" role="tablist"></div>
+          <div class="command-body">
+            <div id="menuCaption" class="menu-caption">Command</div>
+            <div id="choices" class="choices is-hidden"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <audio id="bgm" src="assets/Little_Olivine.ogg" loop preload="auto"></audio>
+    <audio id="drinkSound" src="assets/drink.ogg" preload="auto"></audio>
+    <input id="spriteImport" class="file-input" type="file" accept="image/png,image/jpeg,image/webp">
+    <script src="data/portraits.js"></script>
+    <script src="data/rooms.js"></script>
+    <script src="data/actions.js"></script>
+    <script src="data/events.js"></script>
+    <script src="data/idleLines.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
